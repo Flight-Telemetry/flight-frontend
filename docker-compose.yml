@@ -1,0 +1,29 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${APP_NAME:-flight}-frontend
+    restart: unless-stopped
+    ports:
+      - '${FRONTEND_PORT:-5173}:5173'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:8001}
+      - VITE_WS_HOST=${VITE_WS_HOST:-localhost}
+      - VITE_WS_PORT=${VITE_WS_PORT:-8081}
+      - VITE_WS_KEY=${VITE_WS_KEY}
+      - VITE_WS_CLUSTER=${VITE_WS_CLUSTER:-}
+      - VITE_WS_FORCE_TLS=${VITE_WS_FORCE_TLS:-false}
+    networks:
+      - frontend-network
+    stdin_open: true
+    tty: true
+
+networks:
+  frontend-network:
+    driver: bridge
+
